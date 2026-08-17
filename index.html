@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Form Request & Ide LMS - SMK YPPM TOMO</title>
+
+    <!-- Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Icons: Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Confetti JS -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ['"Plus Jakarta Sans"', "sans-serif"] },
+            colors: {
+              brand: { 50: "#f0fdfa", 100: "#ccfbf1", 200: "#99f6e4", 500: "#14b8a6", 600: "#0d9488", 700: "#0f766e", 900: "#134e4a" },
+              accent: { 50: "#f5f3ff", 100: "#ede9fe", 200: "#ddd6fe", 300: "#c4b5fd", 500: "#8b5cf6", 600: "#7c3aed", 700: "#6d28d9", 900: "#4c1d95" },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background-color: #f8fafc;
+        background-image:
+          radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 0.03) 0, transparent 50%), radial-gradient(at 50% 0%, hsla(225, 39%, 30%, 0.03) 0, transparent 50%),
+          radial-gradient(at 100% 0%, hsla(339, 49%, 30%, 0.03) 0, transparent 50%);
+        background-attachment: fixed;
+        color: #1e293b;
+      }
+
+      /* Glassmorphism Card Effect */
+      .glass-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.06);
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
+      }
+
+      /* Form Controls focus animations */
+      .form-input {
+        transition: all 0.2s ease-in-out;
+      }
+      .form-input:focus {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(124, 58, 237, 0.15);
+      }
+
+      /* Toast Animation */
+      @keyframes slideInUp {
+        from {
+          transform: translateY(100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+      @keyframes fadeOut {
+        from {
+          opacity: 1;
+        }
+        to {
+          opacity: 0;
+        }
+      }
+      .toast-enter {
+        animation: slideInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      .toast-exit {
+        animation: fadeOut 0.3s ease forwards;
+      }
+
+      /* Hide scrollbar for chips */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex flex-col relative pb-10 sm:pb-16 antialiased selection:bg-accent-200 selection:text-accent-900">
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+      <div class="absolute top-[-5%] left-[-10%] w-[60%] h-[50%] rounded-full bg-accent-500/10 blur-[80px]"></div>
+      <div class="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] rounded-full bg-brand-500/10 blur-[80px]"></div>
+    </div>
+
+    <header class="relative z-10 pt-8 sm:pt-12 pb-6 px-4">
+      <div class="max-w-3xl mx-auto text-center relative">
+        <div class="inline-block mb-4 sm:mb-5 relative group">
+          <div class="absolute inset-0 bg-accent-500 blur-lg opacity-40 group-hover:opacity-60 transition-opacity rounded-full"></div>
+          <img
+            src="https://iili.io/KjIKMJ9.png"
+            alt="Logo SMK YPPM TOMO"
+            class="relative w-16 h-16 sm:w-20 sm:h-20 object-contain drop-shadow-xl bg-white rounded-2xl p-1.5 border border-white/60"
+            onerror="this.src = 'https://placehold.co/100x100/7c3aed/ffffff?text=LMS'"
+          />
+        </div>
+        <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-800 tracking-tight mb-2 sm:mb-3">
+          Pusat Ide <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent-600 to-brand-500">LMS</span>
+        </h1>
+        <p class="text-slate-500 font-medium text-xs sm:text-sm md:text-base max-w-lg mx-auto leading-relaxed px-2">
+          Sampaikan gagasan, kebutuhan fitur, dan inovasi Bapak/Ibu Guru untuk mewujudkan pembelajaran digital SMK YPPM TOMO yang lebih interaktif.
+        </p>
+      </div>
+    </header>
+
+    <main class="relative z-10 flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6">
+      <!-- Navigation Tabs (Optimized for Mobile) -->
+      <div class="glass-card rounded-2xl mb-6 p-1.5 flex flex-row gap-1 sm:gap-2 shadow-sm">
+        <button
+          onclick="switchTab('request')"
+          id="tab-btn-request"
+          class="flex-1 py-2.5 sm:py-3 px-2 sm:px-4 rounded-xl text-[13px] sm:text-sm md:text-base transition-all duration-200 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 bg-accent-50 text-accent-700 font-bold shadow-sm ring-1 ring-accent-100"
+        >
+          <i class="ph-fill ph-lightbulb text-lg sm:text-xl"></i> <span>Ide & Request</span>
+        </button>
+        <button
+          onclick="switchTab('data')"
+          id="tab-btn-data"
+          class="flex-1 py-2.5 sm:py-3 px-2 sm:px-4 rounded-xl text-[13px] sm:text-sm md:text-base text-slate-500 font-medium hover:bg-slate-50/80 transition-all duration-200 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 ring-1 ring-transparent hover:ring-slate-100"
+        >
+          <i class="ph-fill ph-database text-lg sm:text-xl"></i> <span>Daftar Request</span>
+        </button>
+      </div>
+
+      <div id="tab-request" class="space-y-5 sm:space-y-6 block animate-[fadeIn_0.3s_ease-out]">
+        <!-- Panduan Pengisian -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5 border-l-[5px] border-l-accent-500 flex flex-col sm:flex-row items-start gap-3 sm:gap-4">
+          <div class="bg-accent-100 text-accent-600 p-2 sm:p-2.5 rounded-xl flex-shrink-0 self-start">
+            <i class="ph-fill ph-info text-xl sm:text-2xl"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-800 text-sm sm:text-base mb-1.5">Panduan Pengisian Efektif</h3>
+            <p class="text-[13px] sm:text-sm text-slate-600 mb-3 leading-relaxed">Agar ide Bapak/Ibu dapat segera dieksekusi oleh tim IT, pastikan mencakup 3 hal ini:</p>
+            <ul class="text-[13px] sm:text-sm text-slate-600 space-y-2">
+              <li class="flex items-start gap-2">
+                <i class="ph-fill ph-check-circle text-brand-500 mt-0.5 flex-shrink-0"></i> <span><b>Spesifik:</b> "Saya butuh fitur [A] di halaman [B]."</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="ph-fill ph-check-circle text-brand-500 mt-0.5 flex-shrink-0"></i> <span><b>Manfaat:</b> "Agar mempermudah siswa saat [C]."</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="ph-fill ph-check-circle text-brand-500 mt-0.5 flex-shrink-0"></i> <span><b>Contoh:</b> "Contohnya seperti di aplikasi [D]."</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <form id="lmsForm" class="glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-6 md:p-8 shadow-sm">
+          <!-- Nama Guru -->
+          <div class="mb-5 sm:mb-6">
+            <label class="block text-[13px] sm:text-sm font-bold text-slate-700 mb-2" for="nama">Nama Guru <span class="text-red-500">*</span></label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3 sm:pl-4 flex items-center pointer-events-none text-slate-400">
+                <i class="ph-fill ph-user text-lg"></i>
+              </div>
+              <select
+                id="nama"
+                required
+                class="form-input w-full pl-10 sm:pl-11 pr-4 py-3 sm:py-3.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-accent-500 focus:ring-1 focus:ring-accent-500 text-slate-700 text-[13px] sm:text-sm font-medium cursor-pointer appearance-none shadow-sm"
+              >
+                <option value="" disabled selected>Pilih Nama Anda...</option>
+                <option>Bambang Liman Maulana, S.Kom.</option>
+                <option>Ajeng Saputri, S.S.</option>
+                <option>Suci Indah Novianty, S.Pd.</option>
+                <option>Alih Nurningsih, S.Pd.</option>
+                <option>Yoga Mars, S.Pd.</option>
+                <option>Dimas Mulyana</option>
+                <option>April Riyansyah Erdiana, S.Kom.</option>
+                <option>Dikky Seftian, S.E.</option>
+                <option>Gina Dwinta Sukmaja, S.Pd.</option>
+                <option>Sania Listiawati</option>
+                <option>Rifki Al Azhari</option>
+                <option>Faisal Sutarman, S.Pd.</option>
+              </select>
+              <div class="absolute inset-y-0 right-0 pr-3 sm:pr-4 flex items-center pointer-events-none text-slate-400">
+                <i class="ph-bold ph-caret-down"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 mb-5 sm:mb-6">
+            <div>
+              <label class="block text-[13px] sm:text-sm font-bold text-slate-700 mb-2" for="kategori">Kategori Fitur <span class="text-red-500">*</span></label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3 sm:pl-4 flex items-center pointer-events-none text-slate-400">
+                  <i class="ph-fill ph-squares-four text-lg"></i>
+                </div>
+                <select
+                  id="kategori"
+                  required
+                  class="form-input w-full pl-10 sm:pl-11 pr-4 py-3 sm:py-3.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-accent-500 focus:ring-1 focus:ring-accent-500 text-slate-700 text-[13px] sm:text-sm appearance-none cursor-pointer shadow-sm"
+                >
+                  <option value="" disabled selected>Pilih Kategori...</option>
+                  <option value="Modul & Materi">Modul & Materi Pembelajaran</option>
+                  <option value="Ujian & Kuis">Ujian & Kuis (CBT)</option>
+                  <option value="Absensi Siswa">Absensi Jurnal Kelas</option>
+                  <option value="Penilaian & Rapor">Penilaian & Rekap Nilai</option>
+                  <option value="Notifikasi (WA/Email)">Notifikasi (WA/Email)</option>
+                  <option value="Tampilan & UI/UX">Tampilan / Desain UI</option>
+                  <option value="Lainnya">Lainnya...</option>
+                </select>
+                <div class="absolute inset-y-0 right-0 pr-3 sm:pr-4 flex items-center pointer-events-none text-slate-400">
+                  <i class="ph-bold ph-caret-down"></i>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[13px] sm:text-sm font-bold text-slate-700 mb-2">Tingkat Urgensi <span class="text-red-500">*</span></label>
+              <!-- Grid Layout untuk Urgensi di Mobile -->
+              <div class="grid grid-cols-3 gap-1.5 sm:gap-2 bg-slate-50/80 p-1.5 border border-slate-200 rounded-xl min-h-[48px] sm:min-h-[52px]">
+                <label class="relative cursor-pointer group">
+                  <input type="radio" name="urgensi" value="Biasa / Usulan" class="peer sr-only" checked />
+                  <div
+                    class="h-full flex flex-col xl:flex-row items-center justify-center gap-1 rounded-lg text-[10px] sm:text-xs md:text-[13px] font-bold text-slate-500 peer-checked:bg-white peer-checked:text-slate-800 peer-checked:shadow-sm transition-all border border-transparent peer-checked:border-slate-200 py-1.5 px-1"
+                  >
+                    <i class="ph-fill ph-coffee text-sm sm:text-base"></i> <span class="text-center leading-tight">Usulan</span>
+                  </div>
+                </label>
+                <label class="relative cursor-pointer group">
+                  <input type="radio" name="urgensi" value="Penting" class="peer sr-only" />
+                  <div
+                    class="h-full flex flex-col xl:flex-row items-center justify-center gap-1 rounded-lg text-[10px] sm:text-xs md:text-[13px] font-bold text-slate-500 peer-checked:bg-brand-50 peer-checked:text-brand-700 peer-checked:shadow-sm transition-all border border-transparent peer-checked:border-brand-200 py-1.5 px-1"
+                  >
+                    <i class="ph-fill ph-star text-sm sm:text-base"></i> <span class="text-center leading-tight">Penting</span>
+                  </div>
+                </label>
+                <label class="relative cursor-pointer group">
+                  <input type="radio" name="urgensi" value="Sangat Mendesak" class="peer sr-only" />
+                  <div
+                    class="h-full flex flex-col xl:flex-row items-center justify-center gap-1 rounded-lg text-[10px] sm:text-xs md:text-[13px] font-bold text-slate-500 peer-checked:bg-red-50 peer-checked:text-red-700 peer-checked:shadow-sm transition-all border border-transparent peer-checked:border-red-200 py-1.5 px-1"
+                  >
+                    <i class="ph-fill ph-warning-circle text-sm sm:text-base"></i> <span class="text-center leading-tight">Mendesak</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-5 sm:mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-2 sm:mb-3 gap-2">
+              <label class="block text-[13px] sm:text-sm font-bold text-slate-700">Rincian Request / Kebutuhan <span class="text-red-500">*</span></label>
+              <span class="text-[10px] sm:text-xs uppercase font-bold tracking-wider text-accent-700 bg-accent-100/80 px-2 py-0.5 rounded-md w-fit flex items-center gap-1">
+                <i class="ph-fill ph-lightning"></i> Inspirasi Cepat
+              </span>
+            </div>
+
+            <!-- Snap scrolling untuk mobile -->
+            <div class="flex gap-2 overflow-x-auto pb-3 pt-1 no-scrollbar mb-1 snap-x snap-mandatory">
+              <button
+                type="button"
+                onclick="useTemplate('Absensi', 'Saya butuh fitur dimana saya bisa klik nama siswa untuk absen hadir/izin/sakit, lalu otomatis direkap per bulan agar tidak perlu hitung manual.')"
+                class="snap-start flex-shrink-0 px-3 sm:px-4 py-2 bg-white border border-slate-200 text-slate-600 text-[11px] sm:text-xs font-semibold rounded-lg hover:border-accent-500 hover:text-accent-600 hover:bg-accent-50 transition-all shadow-sm flex items-center gap-1.5"
+              >
+                <i class="ph-fill ph-calendar-check text-sm sm:text-base"></i> Rekap Absen
+              </button>
+              <button
+                type="button"
+                onclick="useTemplate('Ujian & Kuis', 'Mohon tambahkan fitur timer mundur saat siswa mengerjakan kuis, dan kuis otomatis tertutup jika waktu habis.')"
+                class="snap-start flex-shrink-0 px-3 sm:px-4 py-2 bg-white border border-slate-200 text-slate-600 text-[11px] sm:text-xs font-semibold rounded-lg hover:border-accent-500 hover:text-accent-600 hover:bg-accent-50 transition-all shadow-sm flex items-center gap-1.5"
+              >
+                <i class="ph-fill ph-timer text-sm sm:text-base"></i> Timer Kuis
+              </button>
+              <button
+                type="button"
+                onclick="useTemplate('Penilaian & Rapor', 'Dibutuhkan fitur export nilai kuis langsung ke format Excel sesuai template format E-Rapor sekolah.')"
+                class="snap-start flex-shrink-0 px-3 sm:px-4 py-2 bg-white border border-slate-200 text-slate-600 text-[11px] sm:text-xs font-semibold rounded-lg hover:border-accent-500 hover:text-accent-600 hover:bg-accent-50 transition-all shadow-sm flex items-center gap-1.5"
+              >
+                <i class="ph-fill ph-file-xls text-sm sm:text-base"></i> Export Nilai
+              </button>
+              <button
+                type="button"
+                onclick="useTemplate('Modul & Materi', 'Saya ingin bisa melampirkan (embed) video YouTube langsung di halaman materi tanpa siswa harus pindah tab/aplikasi.')"
+                class="snap-start flex-shrink-0 px-3 sm:px-4 py-2 bg-white border border-slate-200 text-slate-600 text-[11px] sm:text-xs font-semibold rounded-lg hover:border-accent-500 hover:text-accent-600 hover:bg-accent-50 transition-all shadow-sm flex items-center gap-1.5"
+              >
+                <i class="ph-fill ph-youtube-logo text-sm sm:text-base"></i> Embed Video
+              </button>
+            </div>
+
+            <div class="relative">
+              <textarea
+                id="request"
+                required
+                rows="4"
+                class="form-input w-full p-3.5 sm:p-4 bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-accent-500 focus:ring-1 focus:ring-accent-500 text-slate-700 text-[13px] sm:text-sm resize-y shadow-sm leading-relaxed"
+                placeholder="Ceritakan secara detail ide atau fitur yang Bapak/Ibu inginkan di sini..."
+              ></textarea>
+              <div class="absolute bottom-3 right-3 text-[11px] sm:text-xs text-slate-400 font-medium bg-white/80 px-1 rounded" id="charCount">0/500</div>
+            </div>
+          </div>
+
+          <div class="mb-6 sm:mb-8">
+            <label class="block text-[13px] sm:text-sm font-bold text-slate-700 mb-2" for="keterangan"
+              >Keterangan Tambahan <span class="text-slate-400 font-normal text-[11px] sm:text-xs">(Opsional)</span></label
+            >
+            <textarea
+              id="keterangan"
+              rows="2"
+              class="form-input w-full p-3.5 sm:p-4 bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-accent-500 focus:ring-1 focus:ring-accent-500 text-slate-700 text-[13px] sm:text-sm resize-y shadow-sm leading-relaxed"
+              placeholder="Link referensi web lain atau catatan tambahan..."
+            ></textarea>
+          </div>
+
+          <!-- Action Button -->
+          <button
+            type="submit"
+            id="submitBtn"
+            class="w-full relative group overflow-hidden bg-slate-900 text-white rounded-xl font-bold py-3.5 sm:py-4 px-6 transition-all duration-300 hover:shadow-[0_8px_25px_-8px_rgba(15,23,42,0.5)] transform hover:-translate-y-0.5 active:scale-[0.98]"
+          >
+            <div class="absolute inset-0 w-full h-full bg-gradient-to-r from-accent-600 to-brand-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="relative flex items-center justify-center gap-2 text-sm sm:text-base">
+              <i class="ph-bold ph-paper-plane-right text-lg sm:text-xl group-hover:animate-bounce"></i>
+              <span id="submitText">Kirim Ide & Request</span>
+            </div>
+          </button>
+        </form>
+      </div>
+
+      <div id="tab-data" class="hidden space-y-4 animate-[fadeIn_0.3s_ease-out]">
+        <!-- Filter Bar Mobile Friendly -->
+        <div class="glass-card rounded-2xl p-3 sm:p-4 flex flex-col md:flex-row gap-3 items-center justify-between shadow-sm">
+          <div class="relative w-full md:w-64">
+            <i class="ph ph-magnifying-glass absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 text-lg"></i>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Cari nama / request..."
+              class="w-full pl-9 pr-3 py-2.5 sm:py-2 bg-white border border-slate-200 rounded-xl text-[13px] sm:text-sm focus:outline-none focus:border-accent-500 shadow-sm transition-colors"
+            />
+          </div>
+          <div class="flex gap-2 w-full md:w-auto">
+            <select
+              id="filterKategori"
+              class="flex-1 md:w-auto bg-white border border-slate-200 rounded-xl px-3 py-2.5 sm:py-2 text-[13px] sm:text-sm text-slate-600 focus:outline-none focus:border-accent-500 shadow-sm cursor-pointer appearance-none"
+            >
+              <option value="All">Semua Kategori</option>
+              <option value="Modul & Materi">Modul & Materi</option>
+              <option value="Ujian & Kuis">Ujian & Kuis</option>
+              <option value="Absensi Siswa">Absensi</option>
+              <option value="Penilaian & Rapor">Penilaian</option>
+              <option value="Tampilan & UI/UX">UI/UX</option>
+            </select>
+            <button
+              onclick="exportData()"
+              class="flex-shrink-0 bg-slate-800 hover:bg-slate-900 text-white px-3 sm:px-4 py-2.5 sm:py-2 rounded-xl text-[13px] sm:text-sm font-semibold transition-all shadow-sm flex items-center gap-2 active:scale-95"
+            >
+              <i class="ph-bold ph-download-simple text-base sm:text-lg"></i> <span class="hidden sm:inline">Export</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- List Data Container -->
+        <div id="dataContainer" class="space-y-3 sm:space-y-4">
+          <!-- Data will be injected here via JS -->
+        </div>
+      </div>
+    </main>
+
+    <div id="toastContainer" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-50 flex flex-col gap-3 pointer-events-none items-center sm:items-end"></div>
+
+    <script>
+      // --- STATE MANAGEMENT ---
+      let serverRequests = [];
+      let isDataLoaded = false;
+
+      // JANGAN DIUBAH: URL WEB APP ANDA
+      const backendWebAppUrl = "https://script.google.com/macros/s/AKfycbzyIZ1-t1yUQWV0v8zhKWLqFKwy8Yk9kfZHH_gD3mt5t7bZTU3R2Sk8oWYUh7Rs8J8B/exec";
+
+      // --- DOM ELEMENTS ---
+      const form = document.getElementById("lmsForm");
+      const reqInput = document.getElementById("request");
+      const charCount = document.getElementById("charCount");
+      const submitBtn = document.getElementById("submitBtn");
+      const submitText = document.getElementById("submitText");
+
+      // --- FETCH DATA DARI SERVER ---
+      async function fetchRequests() {
+        const container = document.getElementById("dataContainer");
+        container.innerHTML = `
+                <div class="text-center py-12 sm:py-16 text-slate-500 glass-card rounded-2xl">
+                    <i class="ph-bold ph-spinner-gap animate-spin text-4xl sm:text-5xl text-accent-500 mb-3 inline-block"></i>
+                    <p class="font-medium text-[13px] sm:text-sm">Menarik data dari server...</p>
+                </div>`;
+
+        try {
+          const response = await fetch(backendWebAppUrl);
+          const result = await response.json();
+
+          if (result.status === "success") {
+            serverRequests = result.data.reverse();
+            isDataLoaded = true;
+            renderDataList();
+          } else {
+            throw new Error("Gagal merespon dengan sukses");
+          }
+        } catch (error) {
+          console.error("Fetch error:", error);
+          container.innerHTML = `
+                    <div class="text-center py-10 sm:py-12 text-red-500 glass-card rounded-2xl border border-red-100 bg-red-50/50">
+                        <i class="ph-fill ph-warning-circle text-4xl sm:text-5xl mb-3 inline-block"></i>
+                        <p class="font-medium text-[13px] sm:text-sm px-4">Gagal memuat data dari server.<br>Periksa koneksi internet Anda.</p>
+                        <button onclick="fetchRequests()" class="mt-4 px-4 py-2 sm:py-2.5 bg-red-100 text-red-700 rounded-xl text-xs sm:text-sm font-bold hover:bg-red-200 transition-colors active:scale-95">Coba Lagi</button>
+                    </div>`;
+        }
+      }
+
+      // --- TAB NAVIGATION ---
+      function switchTab(tabId) {
+        // Hide both tabs
+        document.getElementById("tab-request").classList.add("hidden");
+        document.getElementById("tab-data").classList.add("hidden");
+
+        // Reset styles base
+        const baseStyle =
+          "flex-1 py-2.5 sm:py-3 px-2 sm:px-4 rounded-xl text-[13px] sm:text-sm md:text-base text-slate-500 font-medium hover:bg-slate-50/80 transition-all duration-200 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 ring-1 ring-transparent hover:ring-slate-100";
+        document.getElementById("tab-btn-request").className = baseStyle;
+        document.getElementById("tab-btn-data").className = baseStyle;
+
+        // Show active tab
+        document.getElementById(`tab-${tabId}`).classList.remove("hidden");
+
+        // Set active button style
+        const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+        activeBtn.className =
+          "flex-1 py-2.5 sm:py-3 px-2 sm:px-4 rounded-xl text-[13px] sm:text-sm md:text-base transition-all duration-200 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 bg-accent-50 text-accent-700 font-bold shadow-sm ring-1 ring-accent-100";
+
+        if (tabId === "data") {
+          if (!isDataLoaded) fetchRequests();
+          else renderDataList();
+        }
+      }
+
+      // --- FORM LOGIC ---
+      // Character counter
+      reqInput.addEventListener("input", function () {
+        const len = this.value.length;
+        charCount.textContent = `${len}/500`;
+        if (len > 500) {
+          this.value = this.value.substring(0, 500);
+          charCount.textContent = `500/500`;
+          charCount.classList.add("text-red-500");
+        } else {
+          charCount.classList.remove("text-red-500");
+        }
+      });
+
+      function useTemplate(kategori, text) {
+        document.getElementById("kategori").value = kategori.includes("Absensi") ? "Absensi Siswa" : kategori;
+        reqInput.value = text;
+        reqInput.dispatchEvent(new Event("input"));
+
+        reqInput.classList.add("ring-2", "ring-accent-400", "bg-accent-50/50");
+        setTimeout(() => reqInput.classList.remove("ring-2", "ring-accent-400", "bg-accent-50/50"), 600);
+      }
+
+      // Handle Submit (Optimistic Update)
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const formData = {
+          timestamp: new Date().toISOString(),
+          nama: document.getElementById("nama").value,
+          kategori: document.getElementById("kategori").value,
+          urgensi: document.querySelector('input[name="urgensi"]:checked').value,
+          request: document.getElementById("request").value,
+          keterangan: document.getElementById("keterangan").value,
+        };
+
+        submitBtn.disabled = true;
+        submitBtn.classList.add("opacity-75", "cursor-wait");
+        submitText.innerHTML = `<i class="ph-bold ph-spinner animate-spin text-lg sm:text-xl"></i> <span>Memproses...</span>`;
+
+        // MENGIRIM DI BACKGROUND SECARA INSTAN
+        fetch(backendWebAppUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(formData),
+        }).catch((error) => console.error("Background send error:", error));
+
+        // Tambahkan otomatis ke daftar (Optimistic UI)
+        serverRequests.unshift({
+          timestamp: formData.timestamp,
+          nama: formData.nama,
+          kategori: formData.kategori,
+          urgensi: formData.urgensi,
+          request: formData.request,
+          keterangan: formData.keterangan,
+          status: "Baru",
+        });
+        if (isDataLoaded) renderDataList();
+
+        // Auto Reset Form Super Cepat (400ms)
+        setTimeout(() => {
+          showToast("Request berhasil dikirim!", "success");
+          fireConfetti();
+          form.reset();
+
+          // Reset styling manual
+          charCount.textContent = "0/500";
+          charCount.classList.remove("text-red-500");
+
+          // Kembalikan tombol ke keadaan semula
+          submitBtn.disabled = false;
+          submitBtn.classList.remove("opacity-75", "cursor-wait");
+          submitText.innerHTML = "Kirim Ide & Request";
+        }, 400);
+      });
+
+      // --- DATA LIST LOGIC ---
+      function getUrgencyBadge(val) {
+        const v = val || "";
+        if (v.includes("Mendesak"))
+          return `<span class="bg-red-50 text-red-700 px-2 py-1 sm:py-0.5 rounded-lg sm:rounded text-[10px] sm:text-xs font-bold border border-red-200 flex items-center gap-1 w-fit"><i class="ph-fill ph-warning-circle text-sm sm:text-base"></i> Mendesak</span>`;
+        if (v.includes("Penting"))
+          return `<span class="bg-brand-50 text-brand-700 px-2 py-1 sm:py-0.5 rounded-lg sm:rounded text-[10px] sm:text-xs font-bold border border-brand-200 flex items-center gap-1 w-fit"><i class="ph-fill ph-star text-sm sm:text-base"></i> Penting</span>`;
+        return `<span class="bg-slate-100 text-slate-600 px-2 py-1 sm:py-0.5 rounded-lg sm:rounded text-[10px] sm:text-xs font-bold border border-slate-200 flex items-center gap-1 w-fit"><i class="ph-fill ph-coffee text-sm sm:text-base"></i> Usulan</span>`;
+      }
+
+      function getCategoryIcon(cat) {
+        const c = cat || "";
+        const icons = {
+          "Modul & Materi": "ph-books",
+          "Ujian & Kuis": "ph-exam",
+          "Absensi Siswa": "ph-users-three",
+          "Penilaian & Rapor": "ph-chart-bar",
+          "Notifikasi (WA/Email)": "ph-bell-ringing",
+          "Tampilan & UI/UX": "ph-palette",
+          Lainnya: "ph-dots-three-circle",
+        };
+        return `<div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-accent-50 text-accent-600 flex items-center justify-center text-xl sm:text-2xl shadow-sm flex-shrink-0 border border-accent-100"><i class="ph-fill ${icons[c] || "ph-squares-four"}"></i></div>`;
+      }
+
+      function renderDataList() {
+        const container = document.getElementById("dataContainer");
+        const searchVal = document.getElementById("searchInput").value.toLowerCase();
+        const filterVal = document.getElementById("filterKategori").value;
+
+        let filtered = serverRequests.filter((req) => {
+          const reqNama = req.nama || "";
+          const reqDesc = req.request || "";
+          const matchSearch = reqNama.toLowerCase().includes(searchVal) || reqDesc.toLowerCase().includes(searchVal);
+          const matchFilter = filterVal === "All" || req.kategori === filterVal;
+          return matchSearch && matchFilter;
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+                    <div class="text-center py-10 sm:py-12 text-slate-500 glass-card rounded-2xl">
+                        <i class="ph-thin ph-folder-dashed text-4xl sm:text-5xl text-slate-300 mb-3 inline-block"></i>
+                        <p class="font-medium text-[13px] sm:text-sm">Tidak ada data request yang sesuai.</p>
+                    </div>`;
+          return;
+        }
+
+        container.innerHTML = filtered
+          .map((req) => {
+            let dateStr = "-";
+            if (req.timestamp) {
+              try {
+                dateStr = new Date(req.timestamp).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+              } catch (e) {}
+            }
+            const statusBadge =
+              req.status === "Selesai"
+                ? `<span class="text-[9px] sm:text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-bold uppercase tracking-wide border border-green-200">Selesai</span>`
+                : "";
+
+            return `
+                <div class="glass-card rounded-2xl p-4 sm:p-5 hover:border-accent-300 hover:shadow-md transition-all duration-300 group">
+                    <div class="flex items-start gap-3 sm:gap-4">
+                        ${getCategoryIcon(req.kategori)}
+                        <div class="flex-1 min-w-0">
+                            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-4 mb-2.5 sm:mb-2">
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <h4 class="font-bold text-slate-800 text-[13px] sm:text-base truncate leading-tight">${req.nama || "Tanpa Nama"}</h4>
+                                        ${statusBadge}
+                                    </div>
+                                    <span class="text-[10px] sm:text-[11px] text-slate-400 font-medium block mt-0.5 truncate">${dateStr} • ${req.kategori || "-"}</span>
+                                </div>
+                                <div>${getUrgencyBadge(req.urgensi)}</div>
+                            </div>
+                            <p class="text-[13px] sm:text-sm text-slate-600 bg-slate-50/50 sm:bg-white/60 p-3 sm:p-3.5 rounded-xl border border-slate-100 break-words whitespace-pre-wrap leading-relaxed shadow-sm">${req.request || "-"}</p>
+                            ${req.keterangan ? `<p class="text-[11px] sm:text-xs text-slate-500 mt-2.5 flex items-start gap-1.5 px-1"><i class="ph-fill ph-paperclip mt-0.5 flex-shrink-0 text-slate-400"></i> <span class="break-words leading-relaxed">${req.keterangan}</span></p>` : ""}
+                        </div>
+                    </div>
+                </div>
+                `;
+          })
+          .join("");
+      }
+
+      document.getElementById("searchInput").addEventListener("input", renderDataList);
+      document.getElementById("filterKategori").addEventListener("change", renderDataList);
+
+      // --- EXPORT KE CSV ---
+      function exportData() {
+        if (serverRequests.length === 0) return showToast("Tidak ada data untuk diexport", "warning");
+
+        const headers = ["Tanggal", "Nama Guru", "Kategori", "Urgensi", "Request", "Keterangan", "Status"];
+        const csvContent = [
+          headers.join(","),
+          ...serverRequests.map((r) => {
+            const reqClean = r.request ? String(r.request).replace(/"/g, '""').replace(/\n/g, " ") : "";
+            const ketClean = r.keterangan ? String(r.keterangan).replace(/"/g, '""').replace(/\n/g, " ") : "";
+            let dateStr = "";
+            if (r.timestamp) {
+              try {
+                dateStr = new Date(r.timestamp).toLocaleString("id-ID");
+              } catch (e) {}
+            }
+
+            return [`"${dateStr}"`, `"${r.nama || ""}"`, `"${r.kategori || ""}"`, `"${r.urgensi || ""}"`, `"${reqClean}"`, `"${ketClean}"`, `"${r.status || "Baru"}"`].join(",");
+          }),
+        ].join("\n");
+
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `Data_Request_LMS_YPPM_${new Date().toISOString().slice(0, 10)}.csv`;
+        link.click();
+
+        showToast("Berhasil export ke file CSV", "success");
+      }
+
+      // --- TOAST & CONFETTI ---
+      function showToast(message, type = "success") {
+        const container = document.getElementById("toastContainer");
+        const toast = document.createElement("div");
+
+        // Lebar penuh di mobile, auto di desktop
+        toast.className = `toast-enter flex items-center gap-3 px-4 py-3 sm:py-3.5 rounded-xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.1)] pointer-events-auto w-[calc(100vw-32px)] sm:w-auto sm:max-w-sm border backdrop-blur-md ${
+          type === "success" ? "bg-brand-50/95 text-brand-800 border-brand-200" : type === "error" ? "bg-red-50/95 text-red-800 border-red-200" : "bg-amber-50/95 text-amber-800 border-amber-200"
+        }`;
+
+        const icon =
+          type === "success"
+            ? '<i class="ph-fill ph-check-circle text-2xl text-brand-500"></i>'
+            : type === "error"
+              ? '<i class="ph-fill ph-warning-circle text-2xl text-red-500"></i>'
+              : '<i class="ph-fill ph-info text-2xl text-amber-500"></i>';
+
+        toast.innerHTML = `
+                ${icon}
+                <div class="flex-1 text-[13px] sm:text-sm font-bold tracking-wide">${message}</div>
+                <button onclick="this.parentElement.remove()" class="text-slate-400 hover:text-slate-600 transition-colors p-1"><i class="ph-bold ph-x text-base"></i></button>
+            `;
+        container.appendChild(toast);
+
+        setTimeout(() => {
+          toast.classList.replace("toast-enter", "toast-exit");
+          setTimeout(() => toast.remove(), 300);
+        }, 5000);
+      }
+
+      function fireConfetti() {
+        // Memastikan confetti tampil bagus di layar sempit maupun lebar
+        const duration = 2000;
+        const end = Date.now() + duration;
+
+        (function frame() {
+          confetti({
+            particleCount: 3,
+            angle: 60,
+            spread: 55,
+            origin: { x: 0 },
+            colors: ["#7c3aed", "#14b8a6", "#f59e0b"],
+          });
+          confetti({
+            particleCount: 3,
+            angle: 120,
+            spread: 55,
+            origin: { x: 1 },
+            colors: ["#7c3aed", "#14b8a6", "#f59e0b"],
+          });
+
+          if (Date.now() < end) requestAnimationFrame(frame);
+        })();
+      }
+    </script>
+  </body>
+</html>
